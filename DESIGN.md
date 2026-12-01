@@ -30,6 +30,8 @@ This version is based on the approved Power Kids/VAYA Studio email prepared on N
   - Nicolás Rivera y Carlos González
   - Diseño y desarrollo · App Power Kids
 - Create a concise subject and preheader for every email.
+- Generate one private HTML preview with a visible **Copiar correo** button above the email.
+- Do not generate a separate plain-text file unless the user explicitly requests one.
 - Keep decorative images empty-alt; use meaningful alt text for both logos.
 
 ### Versioning rule

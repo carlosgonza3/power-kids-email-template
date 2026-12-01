@@ -22,7 +22,7 @@
 <body style="margin:0;padding:0;background-color:#f3f3f0;color:#242424;font-family:Arial,Helvetica,sans-serif;">
   <div class="copy-toolbar" data-copy-ui>
     <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
-    <button class="copy-button" id="copy-button" type="button">Copy email</button>
+    <button class="copy-button" id="copy-button" type="button">Copiar correo</button>
   </div>
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">{{PREHEADER}}</div>
   <table id="email-content" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#f3f3f0;">
@@ -87,9 +87,9 @@
           document.execCommand('copy');
           selection.removeAllRanges();
         }
-        status.textContent = 'Copied — paste into Gmail.';
+        status.textContent = 'Copiado — pégalo en Gmail.';
       } catch (error) {
-        status.textContent = 'Select the email card and copy it manually.';
+        status.textContent = 'Selecciona la tarjeta y cópiala manualmente.';
       }
     });
   </script>
