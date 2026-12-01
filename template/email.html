@@ -6,11 +6,15 @@
   <meta name="color-scheme" content="light">
   <title>{{SUBJECT}}</title>
   <style>
-    .copy-toolbar { box-sizing:border-box;max-width:600px;margin:18px auto 0;padding:0 12px;text-align:right; }
+    html, body { margin:0 !important; padding:0 !important; width:100% !important; }
+    table { border-spacing:0; }
+    img { display:block;max-width:100%;height:auto;border:0; }
+    .email-shell { width:100% !important;max-width:600px !important; }
+    .content-pad { overflow-wrap:anywhere; }
+    .copy-toolbar { box-sizing:border-box;width:100%;max-width:600px;margin:18px auto 0;padding:0 12px;text-align:right; }
     .copy-button { appearance:none;border:0;border-radius:10px;background:#242424;color:#ffffff;cursor:pointer;font:700 14px Arial,Helvetica,sans-serif;padding:11px 16px; }
     .copy-status { color:#242424;font:14px Arial,Helvetica,sans-serif;margin-right:10px; }
     @media only screen and (max-width: 620px) {
-      .email-shell { width: 100% !important; }
       .content-pad { padding-left: 22px !important; padding-right: 22px !important; }
       .logo-left { width: 45% !important; }
       .logo-right { width: 55% !important; }
@@ -28,7 +32,7 @@
   <table id="email-content" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#f3f3f0;">
     <tr>
       <td align="center" style="padding:28px 12px;">
-        <table class="email-shell" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background-color:#ffffff;border-collapse:separate;border-radius:20px;overflow:hidden;">
+        <table class="email-shell" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border-collapse:separate;border-radius:20px;overflow:hidden;">
           <tr>
             <td style="font-size:0;line-height:0;">
               <img src="{{ASSET_BASE_URL}}/lines-top.png" width="600" height="60" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;">

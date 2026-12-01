@@ -52,6 +52,7 @@ OUTPUT RULES
 - Do not produce a separate plain-text version unless I explicitly request one.
 - Use email-safe table layout and inline CSS based on the canonical template.
 - The email must be responsive and limited to a 600 px content card.
+- Below 600 px, the card must use the available viewport width without creating horizontal scrolling; images and long text must stay inside their containers.
 - Include a visible button above the email labeled “Copiar correo”.
 - The button must copy only the rendered email table as both rich HTML and plain clipboard text, so it can be pasted directly into Gmail.
 - The copy button and its status message must not be included inside the copied email.

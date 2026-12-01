@@ -8,6 +8,7 @@ This version is based on the approved Power Kids/VAYA Studio email prepared on N
 
 - Canvas: warm light gray `#f3f3f0`.
 - Email card: white, 600 px maximum width, 20 px rounded corners.
+- Responsive behavior: the card is fluid below 600 px, images never exceed their containers, and text wraps without horizontal scrolling.
 - Body type: Arial/Helvetica, 16 px, `#242424`, generous 1.65 line height.
 - Headings: 21–22 px, bold, compact line height.
 - Horizontal padding: 32 px on desktop and 22 px on mobile.
