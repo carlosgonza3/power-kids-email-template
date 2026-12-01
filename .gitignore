@@ -1,0 +1,7 @@
+# Generated emails are intentionally local and may contain private information.
+output/*
+!output/.gitkeep
+
+.DS_Store
+*.zip
+

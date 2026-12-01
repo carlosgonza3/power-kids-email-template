@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="{{LANGUAGE}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{SUBJECT}}</title>
+  <style>
+    .copy-toolbar { box-sizing:border-box;max-width:600px;margin:18px auto 0;padding:0 12px;text-align:right; }
+    .copy-button { appearance:none;border:0;border-radius:10px;background:#242424;color:#ffffff;cursor:pointer;font:700 14px Arial,Helvetica,sans-serif;padding:11px 16px; }
+    .copy-status { color:#242424;font:14px Arial,Helvetica,sans-serif;margin-right:10px; }
+    @media only screen and (max-width: 620px) {
+      .email-shell { width: 100% !important; }
+      .content-pad { padding-left: 22px !important; padding-right: 22px !important; }
+      .logo-left { width: 45% !important; }
+      .logo-right { width: 55% !important; }
+      .power-logo { width: 128px !important; }
+      .vaya-logo { width: 160px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f3f0;color:#242424;font-family:Arial,Helvetica,sans-serif;">
+  <div class="copy-toolbar" data-copy-ui>
+    <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+    <button class="copy-button" id="copy-button" type="button">Copy email</button>
+  </div>
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">{{PREHEADER}}</div>
+  <table id="email-content" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#f3f3f0;">
+    <tr>
+      <td align="center" style="padding:28px 12px;">
+        <table class="email-shell" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background-color:#ffffff;border-collapse:separate;border-radius:20px;overflow:hidden;">
+          <tr>
+            <td style="font-size:0;line-height:0;">
+              <img src="{{ASSET_BASE_URL}}/lines-top.png" width="600" height="60" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;">
+            </td>
+          </tr>
+          <tr>
+            <td class="content-pad" style="padding:6px 32px 18px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+                <tr>
+                  <td class="logo-left" width="44%" valign="middle" style="width:44%;">
+                    <img class="power-logo" src="{{ASSET_BASE_URL}}/power-kids.png" width="150" alt="Kinder Power Kids" style="display:block;width:150px;max-width:100%;height:auto;border:0;">
+                  </td>
+                  <td class="logo-right" width="56%" align="right" valign="middle" style="width:56%;">
+                    <img class="vaya-logo" src="{{ASSET_BASE_URL}}/vaya-studio.png" width="190" alt="VAYA Studio" style="display:block;width:190px;max-width:100%;height:auto;border:0;">
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {{CONTENT}}
+
+          <tr>
+            <td class="content-pad" style="padding:0 32px 24px;font-size:16px;line-height:1.65;">
+              <p style="margin:0;">
+                {{CLOSING}}<br><br>
+                <strong>{{SIGNER_NAMES}}</strong><br>
+                <span style="color:#666666;font-size:14px;">{{SIGNER_ROLE}}</span>
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-size:0;line-height:0;">
+              <img src="{{ASSET_BASE_URL}}/lines-bottom.png" width="600" height="70" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;">
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+  <script>
+    document.getElementById('copy-button').addEventListener('click', async function () {
+      const email = document.getElementById('email-content');
+      const status = document.getElementById('copy-status');
+      try {
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          const html = new Blob([email.outerHTML], { type: 'text/html' });
+          const plain = new Blob([email.innerText], { type: 'text/plain' });
+          await navigator.clipboard.write([new ClipboardItem({ 'text/html': html, 'text/plain': plain })]);
+        } else {
+          const range = document.createRange();
+          range.selectNode(email);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          document.execCommand('copy');
+          selection.removeAllRanges();
+        }
+        status.textContent = 'Copied — paste into Gmail.';
+      } catch (error) {
+        status.textContent = 'Select the email card and copy it manually.';
+      }
+    });
+  </script>
+</body>
+</html>
