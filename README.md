@@ -7,6 +7,7 @@ Reusable HTML email design for messages sent by the Power Kids and VAYA Studio t
 - `assets/`: public-safe brand images used by every email.
 - `template/email.html`: canonical HTML structure with content placeholders.
 - `DESIGN.md`: the current design rules. The highest version is always authoritative.
+- `CHATGPT-INSTRUCTIONS.md`: copy-paste setup prompt for another collaborator's ChatGPT conversation.
 - `output/`: locally generated emails. This folder is ignored by Git because messages may contain private client information.
 
 ## Chat workflow
